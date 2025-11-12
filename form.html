@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Peminjaman</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #2E3192;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    #barangContainer .barangRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    #barangContainer .barangRow input[list],
+    #barangContainer .barangRow select {
+      flex: 2;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    #barangContainer .barangRow input[type="number"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .stokInfo {
+      font-size: 13px;
+      color: #555;
+      margin-top: 3px;
+      margin-left: 5px;
+    }
+
+    button {
+      background: #2E3192;
+      color: #fff;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #1b1a72;
+    }
+
+    .hapusBtn {
+      background: #e94e77;
+      padding: 6px 12px;
+      font-size: 18px;
+      border-radius: 8px;
+    }
+
+    .hapusBtn:hover {
+      background: #c0395b;
+    }
+
+    #backBtn {
+      background: #777;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="backBtn">&larr; Kembali</button>
+    <h1 id="formTitle">Formulir Peminjaman</h1>
+
+    <form id="formPeminjaman">
+      <!-- 🧍 Data Peminjam -->
+      <div class="grid">
+        <div>
+          <label for="nisPeminjam">NIS Peminjam</label>
+          <input type="text" name="nisPeminjam" id="nisPeminjam" placeholder="NIS Peminjam" required>
+        </div>
+        <div>
+          <label for="namaPeminjam">Nama Peminjam</label>
+          <input type="text" name="namaPeminjam" id="namaPeminjam" placeholder="Nama Peminjam" required>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="noTelepon">Nomor Telepon</label>
+          <input type="tel" name="noTelepon" id="noTelepon" placeholder="Nomor Telepon" required>
+        </div>
+
+        <!-- Dropdown Kelas -->
+        <div>
+          <label for="namaKelas">Kelas</label>
+          <select name="namaKelas" id="namaKelas" required>
+            <option value="">Pilih Kelas</option>
+
+            <optgroup label="SIJA">
+              <option>10 SIJA 1</option><option>10 SIJA 2</option>
+              <option>11 SIJA 1</option><option>11 SIJA 2</option>
+              <option>12 SIJA 1</option><option>12 SIJA 2</option>
+              <option>13 SIJA 1</option><option>13 SIJA 2</option>
+            </optgroup>
+
+            <optgroup label="TKJ">
+              <option>10 TKJ 1</option><option>10 TKJ 2</option>
+              <option>11 TKJ 1</option><option>11 TKJ 2</option>
+              <option>12 TKJ 1</option><option>12 TKJ 2</option>
+            </optgroup>
+
+            <optgroup label="RPL">
+              <option>10 RPL 1</option><option>10 RPL 2</option>
+              <option>11 RPL 1</option><option>11 RPL 2</option>
+              <option>12 RPL 1</option><option>12 RPL 2</option>
+            </optgroup>
+
+            <optgroup label="DKV">
+              <option>10 DKV 1</option><option>10 DKV 2</option><option>10 DKV 3</option><option>10 DKV 4</option>
+              <option>11 DKV 1</option><option>11 DKV 2</option><option>11 DKV 3</option><option>11 DKV 4</option>
+              <option>12 DKV 1</option><option>12 DKV 2</option><option>12 DKV 3</option><option>12 DKV 4</option>
+            </optgroup>
+
+            <optgroup label="TFLM">
+              <option>10 TFLM 1</option><option>10 TFLM 2</option>
+              <option>11 TFLM 1</option><option>11 TFLM 2</option>
+              <option>12 TFLM 1</option><option>12 TFLM 2</option>
+              <option>13 TFLM 1</option><option>13 TFLM 2</option>
+            </optgroup>
+
+            <optgroup label="TP">
+              <option>10 TP 1</option><option>10 TP 2</option>
+              <option>11 TP 1</option><option>11 TP 2</option>
+              <option>12 TP 1</option><option>12 TP 2</option>
+            </optgroup>
+
+            <optgroup label="TKR">
+              <option>10 TKR 1</option><option>10 TKR 2</option><option>10 TKR 3</option>
+              <option>11 TKR 1</option><option>11 TKR 2</option><option>11 TKR 3</option>
+              <option>12 TKR 1</option><option>12 TKR 2</option><option>12 TKR 3</option>
+            </optgroup>
+
+            <optgroup label="TOI">
+              <option>10 TOI 1</option><option>10 TOI 2</option>
+              <option>11 TOI 1</option><option>11 TOI 2</option>
+              <option>12 TOI 1</option><option>12 TOI 2</option>
+              <option>13 TOI 1</option><option>13 TOI 2</option>
+            </optgroup>
+
+            <optgroup label="TKP">
+              <option>10 TKP 1</option><option>10 TKP 2</option>
+              <option>11 TKP 1</option><option>11 TKP 2</option>
+              <option>12 TKP 1</option><option>12 TKP 2</option>
+            </optgroup>
+
+            <optgroup label="DPIB">
+              <option>10 DPIB 1</option><option>10 DPIB 2</option>
+              <option>11 DPIB 1</option><option>11 DPIB 2</option>
+              <option>12 DPIB 1</option><option>12 DPIB 2</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="mataPelajaran">Mata Pelajaran</label>
+          <input type="text" name="mataPelajaran" id="mataPelajaran" placeholder="Mata Pelajaran" required>
+        </div>
+        <div>
+          <label for="namaGuru">Guru Penanggung Jawab</label>
+          <input type="text" name="namaGuru" id="namaGuru" placeholder="Guru Penanggung Jawab" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="ruangan">Ruangan Tujuan</label>
+        <input type="text" name="ruangan" id="ruangan" placeholder="Ruangan Tujuan" required>
+      </div>
+
+      <div>
+        <label for="tujuan">Tujuan Peminjaman</label>
+        <textarea name="tujuan" id="tujuan" placeholder="Tujuan Peminjaman" required></textarea>
+      </div>
+
+      <div id="barangContainer">
+        <h2>Barang yang Dipinjam</h2>
+      </div>
+
+      <button type="button" id="tambahBarangBtn">+ Tambah Barang</button>
+      <button type="submit">Kirim Peminjaman</button>
+    </form>
+  </div>
+
+  <script src="dataBarang.js"></script>
+  <script>
+    const kategori = sessionStorage.getItem("kategoriDipilih");
+    if (!kategori) {
+      alert("⚠️ Silakan pilih kategori dulu.");
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("formTitle").innerText = `Formulir Peminjaman ${kategori}`;
+    }
+
+    const kategoriTanpaJumlah = ["Lapangan", "Aula", "Kelas Teori", "Lab"];
+    let barangDipinjam = [{ namaBarang: "", jumlah: "" }];
+    const barangContainer = document.getElementById("barangContainer");
+
+    function renderBarang() {
+      barangContainer.innerHTML = `<h2>Barang yang Dipinjam</h2>`;
+      barangDipinjam.forEach((b, i) => {
+        const div = document.createElement("div");
+        div.className = "barangRow";
+        const pilihanBarang = dataBarang[kategori].filter(item => {
+          return !barangDipinjam.some((b2, idx2) => idx2 !== i && b2.namaBarang === item.name);
+        });
+
+        div.innerHTML = `
+          <input list="barangList${i}" placeholder="Pilih Barang" value="${b.namaBarang}" data-index="${i}" class="barangInput">
+          ${!kategoriTanpaJumlah.includes(kategori) ? `
+            <input type="number" min="1" placeholder="Jumlah" data-index="${i}" value="${b.jumlah}" class="jumlahInput">
+          ` : ""}
+          ${barangDipinjam.length > 1 ? `<button type="button" class="hapusBtn" data-index="${i}">&times;</button>` : ""}
+          <datalist id="barangList${i}">
+            ${pilihanBarang.map(item => `<option value="${item.name}">`).join("")}
+          </datalist>
+          <small class="stokInfo" id="stokInfo${i}"></small>
+        `;
+        barangContainer.appendChild(div);
+      });
+    }
+
+    document.getElementById("tambahBarangBtn").addEventListener("click", () => {
+      barangDipinjam.push({ namaBarang: "", jumlah: "" });
+      renderBarang();
+    });
+
+    // Update stok maksimal saat barang dipilih
+    barangContainer.addEventListener("change", (e) => {
+      if (e.target.classList.contains("barangInput")) {
+        const index = e.target.dataset.index;
+        const namaDipilih = e.target.value;
+        const data = dataBarang[kategori].find(item => item.name === namaDipilih);
+        const inputJumlah = barangContainer.querySelectorAll(".jumlahInput")[index];
+        const info = document.getElementById(`stokInfo${index}`);
+
+        if (data) {
+          if (inputJumlah) {
+            inputJumlah.max = data.stok;
+            inputJumlah.placeholder = `Jumlah (maks ${data.stok})`;
+          }
+          info.textContent = `📦 Stok tersisa: ${data.stok} unit`;
+        } else {
+          if (info) info.textContent = "";
+        }
+      }
+    });
+
+    // Cegah melebihi stok
+    barangContainer.addEventListener("input", (e) => {
+      if (e.target.classList.contains("jumlahInput")) {
+        const max = parseInt(e.target.max);
+        const val = parseInt(e.target.value);
+        if (max && val > max) {
+          alert(`⚠️ Jumlah melebihi stok (${max})!`);
+          e.target.value = max;
+        }
+      }
+
+      const index = e.target.dataset.index;
+      if (e.target.classList.contains("barangInput")) barangDipinjam[index].namaBarang = e.target.value;
+      if (e.target.classList.contains("jumlahInput")) barangDipinjam[index].jumlah = e.target.value;
+    });
+
+    barangContainer.addEventListener("click", (e) => {
+      if (e.target.classList.contains("hapusBtn")) {
+        const index = e.target.dataset.index;
+        barangDipinjam.splice(index, 1);
+        renderBarang();
+      }
+    });
+
+    document.getElementById("formPeminjaman").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Peminjaman berhasil dikirim!");
+      console.log({
+        kategori,
+        nis: document.getElementById("nisPeminjam").value,
+        nama: document.getElementById("namaPeminjam").value,
+        telepon: document.getElementById("noTelepon").value,
+        kelas: document.getElementById("namaKelas").value,
+        mapel: document.getElementById("mataPelajaran").value,
+        guru: document.getElementById("namaGuru").value,
+        ruangan: document.getElementById("ruangan").value,
+        tujuan: document.getElementById("tujuan").value,
+        barang: barangDipinjam
+      });
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    renderBarang();
+  </script>
+</body>
+</html>
